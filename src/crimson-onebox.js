@@ -17,8 +17,11 @@ export class CrimsonOnebox extends HTMLElement {
         this.#timeout = setTimeout(() => this.#search(), 250)
       })
       this.addEventListener('submit', (e) => {
-        e.preventDefault()
-        this.#search()
+        if (this.#results.length > 0) {
+          e.preventDefault()
+          this.#search()
+        }
+        // else allow normal form submission to /result
       })
     }
   }
