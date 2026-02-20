@@ -1,54 +1,27 @@
 #!/usr/bin/env node
+import { cpSync, mkdirSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const path = require('path')
-const fs = require('fs')
+const __dirname = dirname(fileURLToPath(import.meta.url))
 const target = process.argv[2]
 
 if (!target) {
-  console.log('Please provide a target')
+  console.error('Usage: copy-assets <target-dir>')
   process.exit(1)
 }
 
-fs.stat(path.join(target,'fonts'),(err,stat)=>{
-  if(err){
-    console.log("error");
-   fs.mkdir(path.join(target,'fonts')); 
-  } else
- if (!stat.isDirectory()){
-   fs.mkdir(path.join(target,'fonts'));
- } 
-});
+mkdirSync(join(target, 'fonts'), { recursive: true })
+mkdirSync(join(target, 'images'), { recursive: true })
 
-fs.stat(path.join(target,'images'),(err,stat)=>{
-  
-  if(err){
-    console.log("error");
-   fs.mkdir(path.join(target,'images')); 
-  } else
- if (!stat.isDirectory()){
-   fs.mkdir(path.join(target,'images'));
- } 
-});
+const fontsSource = join(__dirname, 'assets', 'fonts')
+const imagesSource = join(__dirname, 'assets', 'images')
 
-
-const copyContent = function (sourceDir, targetDir) {
-  fs.readdir(sourceDir, function (err, names) {
-    if (err) {
-      throw err
-    }
-
-    names.forEach(function (name) {
-      fs.createReadStream(path.join(path.join(sourceDir, name)))
-        .pipe(fs.createWriteStream(path.join(targetDir, name)))
-    })
-  })
+if (existsSync(fontsSource)) {
+  cpSync(fontsSource, join(target, 'fonts'), { recursive: true })
+}
+if (existsSync(imagesSource)) {
+  cpSync(imagesSource, join(target, 'images'), { recursive: true })
 }
 
-// Copy fonts from here
-copyContent(path.join(__dirname, 'assets', 'fonts'), path.join(target, 'fonts'))
-
-// Copy images from here
-copyContent(path.join(__dirname, 'assets', 'images'), path.join(target, 'images'))
-
-// Copy fonts from bootstrap
-copyContent(path.join('node_modules', 'bootstrap', 'fonts'), path.join(target, 'fonts'))
+console.log(`Assets copied to ${target}`)
