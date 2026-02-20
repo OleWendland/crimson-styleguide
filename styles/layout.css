@@ -82,6 +82,17 @@
   .col-sm-12 { flex: 0 0 100%;       max-width: 100%;       }
 }
 
+/* Small column offsets (>= 576px) */
+
+@media (min-width: 576px) {
+  .col-sm-offset-1  { margin-left: 8.333333%;  }
+  .col-sm-offset-2  { margin-left: 16.666667%; }
+  .col-sm-offset-3  { margin-left: 25%;        }
+  .col-sm-offset-4  { margin-left: 33.333333%; }
+  .col-sm-offset-5  { margin-left: 41.666667%; }
+  .col-sm-offset-6  { margin-left: 50%;        }
+}
+
 /* Large columns (>= 992px) */
 
 @media (min-width: 992px) {
