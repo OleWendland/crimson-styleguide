@@ -1,0 +1,29 @@
+crimson-listing {
+  display: block;
+}
+crimson-listing .listing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+crimson-listing .search {
+  max-width: 300px;
+  margin-block: 0.5rem;
+}
+crimson-listing th[data-sort] {
+  cursor: pointer;
+  user-select: none;
+}
+crimson-listing th[data-sort]::after {
+  content: '\2195';
+  margin-left: 0.25em;
+  color: var(--color-gray, #999);
+}
+crimson-listing th.asc::after {
+  content: '\2191';
+}
+crimson-listing th.desc::after {
+  content: '\2193';
+}

@@ -1,3 +1,10 @@
 // crimson-styleguide v3 - Custom Elements
-// Components will be added in subsequent tasks
-console.log('crimson-styleguide v3 loaded')
+import './src/crimson-pjax.js'
+import './src/crimson-accordion.js'
+import './src/crimson-listing.js'
+import './src/crimson-onebox.js'
+import './src/crimson-editable-table.js'
+import './src/crimson-grid-selector.js'
+import './src/crimson-preview.js'
+import './src/crimson-dependent-input.js'
+import './src/crimson-sticky-nav.js'

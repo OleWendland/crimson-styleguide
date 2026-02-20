@@ -1,0 +1,28 @@
+crimson-preview {
+  display: inline;
+  position: relative;
+  cursor: pointer;
+}
+crimson-preview[data-bubble]::after {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 0.75rem;
+  line-height: 1.5em;
+  text-align: center;
+  border-radius: 50%;
+  background-color: var(--color-danger, #d9534f);
+  color: white;
+  content: attr(data-bubble);
+  margin-left: 0.25em;
+  vertical-align: super;
+}
+.preview-popover {
+  position: absolute;
+  z-index: 1060;
+  background: white;
+  border: 1px solid var(--color-border, #ddd);
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  min-width: 300px;
+}

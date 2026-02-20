@@ -1,0 +1,22 @@
+crimson-accordion {
+  display: block;
+}
+crimson-accordion .accordion-title {
+  position: relative;
+  cursor: pointer;
+}
+crimson-accordion .accordion-toggle {
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+crimson-accordion .accordion-toggle::before {
+  content: '\25BC';
+  font-size: 0.7em;
+  transition: transform 0.25s;
+}
+crimson-accordion .accordion-toggle.toggled::before {
+  transform: rotate(180deg);
+}

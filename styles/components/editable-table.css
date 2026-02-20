@@ -1,0 +1,10 @@
+crimson-editable-table {
+  display: block;
+}
+crimson-editable-table .is-selected {
+  opacity: 0.6;
+}
+crimson-editable-table tr.dialog td {
+  border-top: none;
+  padding: 1rem;
+}
