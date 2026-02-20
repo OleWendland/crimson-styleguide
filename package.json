@@ -4,6 +4,9 @@
   "description": "Shared Assets for the Crimson Apps",
   "homepage": "https://github.com/crimson-assurance/crimson-styleguide",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "bugs": {
     "url": "https://github.com/crimson-assurance/crimson-styleguide/issues"
   },
