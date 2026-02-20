@@ -227,3 +227,218 @@
 .customer-card-misc p {
   margin-bottom: 0;
 }
+
+/* --- Collection excerpt (popover source, hidden by default) --- */
+
+.collection-excerpt {
+  display: none;
+}
+
+/* --- Branch selector --- */
+
+.branch-selector-fullwidth-wrapper {
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border);
+}
+
+.branch-selector-toggle-button {
+  display: inline-block;
+  padding: 8px 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.branch-selector-toggle-button:hover {
+  color: var(--color-primary);
+}
+
+.branch-selector {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0 0 var(--spacing-sm) 0;
+  margin: 0;
+  gap: var(--spacing-xs);
+}
+
+.branch-selector-item {
+  flex: 0 0 auto;
+}
+
+.branch-selector-item-link {
+  display: inline-block;
+  padding: 6px 12px;
+  color: var(--color-link);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  border-radius: 2px;
+  font-size: var(--font-size-small);
+}
+
+.branch-selector-item-link:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.branch-selector-item-indicator {
+  display: inline-block;
+  min-width: 18px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-white);
+  text-align: center;
+  background-color: var(--color-primary);
+  border-radius: 10px;
+  margin-left: 4px;
+}
+
+/* --- Labels --- */
+
+.label {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 75%;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-white);
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 2px;
+}
+
+.label-default {
+  background-color: var(--color-gray);
+}
+
+.label-primary {
+  background-color: var(--color-primary);
+}
+
+/* --- Nav tabs --- */
+
+.nav-tabs {
+  border-bottom: 2px solid var(--color-border);
+}
+
+.nav-tabs > li {
+  margin-bottom: -2px;
+}
+
+.nav-tabs > li > a {
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.nav-tabs > li > a:hover {
+  border-color: var(--color-background) var(--color-background) var(--color-border);
+  background-color: var(--color-background);
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li > a.active {
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-bottom-color: var(--color-white);
+}
+
+/* --- Tab panes (all visible in this server-side rendered app) --- */
+
+.tab-pane {
+  padding-top: var(--spacing-md);
+}
+
+/* --- Navbar form --- */
+
+.navbar-form {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-form .form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.navbar-search-control {
+  display: inline-block;
+  width: auto;
+  min-width: 150px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: var(--font-size-small);
+}
+
+.navbar-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-link);
+}
+
+.navbar-search-btn:hover {
+  color: var(--color-primary);
+}
+
+/* --- Icon placeholders (replacing icon font) --- */
+
+[class^="icon-"],
+[class*=" icon-"] {
+  display: inline-block;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.icon-magnifier-filled::before { content: "\1F50D"; font-size: 0.85em; }
+.icon-mail-2-filled::before { content: "\2709"; }
+.icon-user-2-filled::before { content: "\1F464"; font-size: 0.85em; }
+.icon-add-1-filled::before { content: "+"; font-weight: bold; }
+.icon-call-1-filled::before { content: "\260E"; }
+.icon-arrow-65-filled::before { content: ""; }
+.icon-list-1-filled::before { content: "\2630"; }
+.icon-lg { font-size: 1.33em; }
+
+/* --- Topbar notification / user links --- */
+
+.topbar-notifications {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.topbar-user {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.topbar-user-label {
+  vertical-align: middle;
+}
+
+.topbar-user-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

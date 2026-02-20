@@ -13,7 +13,8 @@ export class CrimsonAccordion extends HTMLElement {
     this.#collapsed = this.hasAttribute('collapsed')
     this.#setState(false)
 
-    this.#toggle.addEventListener('click', (e) => {
+    title.addEventListener('click', (e) => {
+      if (e.target.closest('a[href]:not([href="#"])')) return
       e.preventDefault()
       this.#collapsed = !this.#collapsed
       this.#setState(true)

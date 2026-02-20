@@ -3,8 +3,9 @@ export class CrimsonPreview extends HTMLElement {
   #popover = null
 
   async connectedCallback() {
-    const href = this.getAttribute('href')
-    const selector = this.getAttribute('preview-selector')
+    const link = this.querySelector('a[href]')
+    const href = link?.getAttribute('href')
+    const selector = this.getAttribute('selector')
     if (!href || !selector) return
 
     try {
@@ -13,7 +14,7 @@ export class CrimsonPreview extends HTMLElement {
       const doc = new DOMParser().parseFromString(html, 'text/html')
       this.#content = doc.querySelector(selector)
 
-      const countSelector = this.getAttribute('preview-count')
+      const countSelector = this.getAttribute('count')
       if (countSelector && this.#content) {
         const count = this.#content.querySelectorAll(countSelector).length
         this.setAttribute('data-bubble', count)
@@ -23,6 +24,7 @@ export class CrimsonPreview extends HTMLElement {
     }
 
     this.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return
       e.preventDefault()
       this.#togglePopover()
     })
