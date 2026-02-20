@@ -3,7 +3,7 @@ import { context, build } from 'esbuild'
 const isWatch = process.argv.includes('--watch')
 
 const options = {
-  entryPoints: ['index.js'],
+  entryPoints: ['index.js', 'index.css'],
   bundle: true,
   outdir: 'dist',
   format: 'esm',
