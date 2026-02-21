@@ -20,3 +20,7 @@ crimson-accordion .accordion-toggle::before {
 crimson-accordion .accordion-toggle.toggled::before {
   transform: rotate(180deg);
 }
+crimson-accordion.is-collapsed .accordion-content {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}

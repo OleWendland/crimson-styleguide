@@ -37,6 +37,7 @@
   flex-wrap: wrap;
   margin-left: calc(-1 * var(--spacing-md));
   margin-right: calc(-1 * var(--spacing-md));
+  flex-basis: 100%;
 }
 
 /* Column base */

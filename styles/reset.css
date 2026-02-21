@@ -34,6 +34,13 @@ p {
   margin-bottom: 1em;
 }
 
+hr {
+  flex-basis: 100%;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--spacing-md) 0;
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;

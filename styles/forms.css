@@ -146,6 +146,7 @@
 /* Button group */
 
 .btn-group {
+  position: relative;
   display: inline-flex;
   vertical-align: middle;
 }
